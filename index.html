@@ -1,0 +1,1070 @@
+<meta charset="utf-8" />
+<title>Ledgerline — AI Tax Platform Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root{
+  --paper:#FAF7F0;
+  --paper-raised:#FFFFFF;
+  --paper-sunken:#F1ECDF;
+  --ink-900:#1D1B16;
+  --ink-600:#5A5344;
+  --ink-400:#8B8371;
+  --ink-300:#D8D2C2;
+  --ink-200:#E8E3D5;
+  --brand-600:#24445F;
+  --brand-700:#17324A;
+  --brand-100:#DDE6EC;
+  --gold-500:#96690F;
+  --gold-100:#F4E7C9;
+  --green-600:#2F6B4F;
+  --green-100:#DCEAE1;
+  --violet-600:#6E4FA8;
+  --violet-100:#E7E0F4;
+  --red-600:#AC4529;
+  --red-100:#F5DFD6;
+  --gray-500:#8A8478;
+  --gray-100:#EAE6DA;
+  --shadow-1:0 1px 2px rgba(29,27,22,0.06), 0 1px 1px rgba(29,27,22,0.04);
+  --shadow-2:0 8px 24px rgba(29,27,22,0.14), 0 2px 6px rgba(29,27,22,0.08);
+  --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Noto Serif",serif;
+  --font-body:"Segoe UI",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#181713;
+    --paper-raised:#221F1A;
+    --paper-sunken:#141310;
+    --ink-900:#F3EFE2;
+    --ink-600:#C2BAA5;
+    --ink-400:#8F8875;
+    --ink-300:#3C3830;
+    --ink-200:#2C2A24;
+    --brand-600:#7FA5C4;
+    --brand-700:#9BBAD3;
+    --brand-100:#25384A;
+    --gold-500:#D9AA4E;
+    --gold-100:#3C3013;
+    --green-600:#69B492;
+    --green-100:#1E3329;
+    --violet-600:#B39CE0;
+    --violet-100:#2E2645;
+    --red-600:#E0876A;
+    --red-100:#3C241C;
+    --gray-500:#A39C8C;
+    --gray-100:#2A2820;
+    --shadow-1:0 1px 2px rgba(0,0,0,0.3);
+    --shadow-2:0 8px 28px rgba(0,0,0,0.5);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#181713; --paper-raised:#221F1A; --paper-sunken:#141310;
+  --ink-900:#F3EFE2; --ink-600:#C2BAA5; --ink-400:#8F8875; --ink-300:#3C3830; --ink-200:#2C2A24;
+  --brand-600:#7FA5C4; --brand-700:#9BBAD3; --brand-100:#25384A;
+  --gold-500:#D9AA4E; --gold-100:#3C3013;
+  --green-600:#69B492; --green-100:#1E3329;
+  --violet-600:#B39CE0; --violet-100:#2E2645;
+  --red-600:#E0876A; --red-100:#3C241C;
+  --gray-500:#A39C8C; --gray-100:#2A2820;
+}
+:root[data-theme="light"]{
+  --paper:#FAF7F0; --paper-raised:#FFFFFF; --paper-sunken:#F1ECDF;
+  --ink-900:#1D1B16; --ink-600:#5A5344; --ink-400:#8B8371; --ink-300:#D8D2C2; --ink-200:#E8E3D5;
+  --brand-600:#24445F; --brand-700:#17324A; --brand-100:#DDE6EC;
+  --gold-500:#96690F; --gold-100:#F4E7C9;
+  --green-600:#2F6B4F; --green-100:#DCEAE1;
+  --violet-600:#6E4FA8; --violet-100:#E7E0F4;
+  --red-600:#AC4529; --red-100:#F5DFD6;
+  --gray-500:#8A8478; --gray-100:#EAE6DA;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink-900);
+  font-family:var(--font-body);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+button{font-family:inherit;}
+::selection{background:var(--brand-100);}
+
+.app{display:flex; min-height:100vh; width:100%;}
+
+/* ---------- Rail ---------- */
+.rail{
+  width:216px; flex:0 0 216px;
+  background:var(--paper-raised);
+  border-right:1px solid var(--ink-200);
+  display:flex; flex-direction:column;
+  padding:20px 14px;
+  gap:24px;
+  position:sticky; top:0; height:100vh;
+}
+.rail-mark{display:flex; align-items:center; gap:9px; padding:0 6px;}
+.rail-mark svg{flex:0 0 auto;}
+.rail-mark-text{font-family:var(--font-display); font-size:19px; font-weight:600; letter-spacing:0.2px;}
+.rail-mark-sub{font-size:10.5px; color:var(--ink-400); text-transform:uppercase; letter-spacing:0.09em; margin-top:-2px;}
+
+.rail-nav{display:flex; flex-direction:column; gap:2px;}
+.rail-link{
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; border-radius:var(--radius-s);
+  color:var(--ink-600); font-size:13.5px; font-weight:500;
+  cursor:pointer; border:1px solid transparent; background:none; text-align:left; width:100%;
+}
+.rail-link:hover{background:var(--paper-sunken);}
+.rail-link.active{background:var(--brand-100); color:var(--brand-700); font-weight:600;}
+.rail-link svg{width:16px; height:16px; flex:0 0 auto;}
+
+.rail-spacer{flex:1;}
+.rail-user{
+  display:flex; align-items:center; gap:9px;
+  padding:9px; border-radius:var(--radius-m);
+  border:1px solid var(--ink-200); background:var(--paper-sunken);
+}
+.avatar{
+  width:30px; height:30px; border-radius:50%; flex:0 0 auto;
+  background:var(--brand-600); color:var(--paper-raised);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:13px;
+}
+.rail-user-name{font-size:12.5px; font-weight:600; color:var(--ink-900);}
+.rail-user-role{font-size:11px; color:var(--ink-400);}
+
+.theme-toggle{
+  display:flex; align-items:center; justify-content:center;
+  width:30px; height:30px; border-radius:var(--radius-s);
+  border:1px solid var(--ink-200); background:var(--paper-raised); color:var(--ink-600);
+  cursor:pointer;
+}
+
+/* ---------- Main ---------- */
+.main{flex:1; min-width:0; display:flex; flex-direction:column;}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 28px; border-bottom:1px solid var(--ink-200);
+  position:sticky; top:0; background:var(--paper); z-index:20;
+}
+.rail-toggle{display:none; align-items:center; justify-content:center; width:32px; height:32px; border-radius:var(--radius-s); border:1px solid var(--ink-300); background:var(--paper-raised); color:var(--ink-600); cursor:pointer; flex:0 0 auto;}
+.rail-toggle svg{width:16px; height:16px;}
+.rail-scrim{position:fixed; inset:0; background:rgba(20,18,14,0.38); z-index:49; opacity:0; pointer-events:none; transition:opacity 0.18s ease;}
+.rail-scrim.open{opacity:1; pointer-events:auto;}
+.crumbs{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-400); flex-wrap:wrap;}
+.crumbs button{background:none; border:none; color:var(--ink-400); cursor:pointer; font-size:13px; padding:2px 0;}
+.crumbs button:hover{color:var(--brand-600); text-decoration:underline;}
+.crumbs .current{color:var(--ink-900); font-weight:600;}
+
+.content{padding:24px 28px 64px; max-width:1180px; width:100%; margin:0 auto;}
+
+/* ---------- Dashboard ---------- */
+.page-head{margin-bottom:20px;}
+.page-head h1{font-family:var(--font-display); font-size:26px; margin:0 0 4px; font-weight:600; text-wrap:balance;}
+.page-head p{margin:0; color:var(--ink-600); font-size:14px;}
+
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:22px;}
+.stat-tile{
+  background:var(--paper-raised); border:1px solid var(--ink-200); border-radius:var(--radius-m);
+  padding:14px 16px; box-shadow:var(--shadow-1);
+}
+.stat-tile .n{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:24px; font-weight:600; line-height:1;}
+.stat-tile .l{font-size:12px; color:var(--ink-600); margin-top:6px;}
+.stat-tile.urgent .n{color:var(--red-600);}
+.stat-tile.blocked .n{color:var(--gold-500);}
+.stat-tile.ai .n{color:var(--violet-600);}
+
+.toolbar{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+.chip-row{display:flex; gap:6px; flex-wrap:wrap;}
+.chip{
+  padding:6px 12px; border-radius:999px; border:1px solid var(--ink-300);
+  background:var(--paper-raised); color:var(--ink-600); font-size:12.5px; font-weight:500;
+  cursor:pointer; white-space:nowrap;
+}
+.chip:hover{border-color:var(--brand-600);}
+.chip.active{background:var(--brand-600); border-color:var(--brand-600); color:#fff;}
+.search-wrap{flex:1; min-width:180px; position:relative;}
+.search-wrap input{
+  width:100%; padding:7px 12px 7px 30px; border-radius:999px; border:1px solid var(--ink-300);
+  background:var(--paper-raised); color:var(--ink-900); font-size:13px;
+}
+.search-wrap input:focus{outline:2px solid var(--brand-600); outline-offset:1px;}
+.search-wrap svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--ink-400); width:14px; height:14px;}
+.seg{display:flex; border:1px solid var(--ink-300); border-radius:999px; overflow:hidden;}
+.seg button{padding:6px 12px; font-size:12.5px; border:none; background:var(--paper-raised); color:var(--ink-600); cursor:pointer;}
+.seg button.active{background:var(--brand-600); color:#fff;}
+.sort-select{padding:6px 10px; border-radius:999px; border:1px solid var(--ink-300); background:var(--paper-raised); color:var(--ink-600); font-size:12.5px;}
+
+.queue{display:flex; flex-direction:column; gap:8px;}
+.row-card{
+  display:grid; grid-template-columns:5px 1fr auto; align-items:stretch;
+  background:var(--paper-raised); border:1px solid var(--ink-200); border-radius:var(--radius-m);
+  box-shadow:var(--shadow-1); cursor:pointer; overflow:hidden;
+}
+.row-card:hover{border-color:var(--brand-600);}
+.row-card:focus-visible{outline:2px solid var(--brand-600); outline-offset:2px;}
+.urgency-stripe{background:var(--gray-500);}
+.urgency-stripe.critical{background:var(--red-600);}
+.urgency-stripe.soon{background:var(--gold-500);}
+.row-body{padding:12px 16px; display:flex; flex-direction:column; gap:6px; min-width:0;}
+.row-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.row-client{font-family:var(--font-display); font-size:16px; font-weight:600;}
+.row-meta{font-size:12px; color:var(--ink-400);}
+.row-why{font-size:12.5px; color:var(--ink-600); display:flex; align-items:center; gap:6px;}
+.row-why svg{width:13px; height:13px; color:var(--gold-500); flex:0 0 auto;}
+.row-badges{display:flex; gap:6px; flex-wrap:wrap;}
+.badge{
+  display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px;
+  font-size:11px; font-weight:600; letter-spacing:0.01em;
+}
+.badge svg{width:11px; height:11px;}
+.badge.blocked{background:var(--red-100); color:var(--red-600);}
+.badge.ai{background:var(--violet-100); color:var(--violet-600);}
+.badge.waiting{background:var(--gold-100); color:var(--gold-500);}
+.badge.stage{background:var(--gray-100); color:var(--ink-600);}
+.row-side{
+  padding:12px 16px; display:flex; flex-direction:column; align-items:flex-end; justify-content:center;
+  gap:6px; border-left:1px solid var(--ink-200); min-width:128px;
+}
+.row-deadline{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:13px; font-weight:600;}
+.row-deadline.critical{color:var(--red-600);}
+.row-deadline.soon{color:var(--gold-500);}
+.row-owner{font-size:11px; color:var(--ink-400); display:flex; align-items:center; gap:5px;}
+.mini-avatar{width:16px; height:16px; border-radius:50%; background:var(--ink-300); color:var(--paper-raised); font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;}
+.top-priority-flag{
+  position:absolute; /* unused, kept simple */
+}
+.empty-state{padding:40px 20px; text-align:center; color:var(--ink-400); font-size:13.5px;}
+
+/* ---------- Return review ---------- */
+.return-head{
+  background:var(--paper-raised); border:1px solid var(--ink-200); border-radius:var(--radius-l);
+  padding:20px 22px; margin-bottom:20px; box-shadow:var(--shadow-1);
+}
+.return-head-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:16px;}
+.return-title h1{font-family:var(--font-display); font-size:23px; margin:0 0 3px; font-weight:600;}
+.return-title .sub{font-size:12.5px; color:var(--ink-400);}
+.return-flags{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+
+.stepper{display:flex; align-items:flex-start; gap:0; margin-top:6px;}
+.step{flex:1; display:flex; flex-direction:column; align-items:center; position:relative; min-width:0;}
+.step-line{position:absolute; top:9px; left:-50%; width:100%; height:2px; background:var(--ink-200); z-index:0;}
+.step:first-child .step-line{display:none;}
+.step.done .step-line{background:var(--green-600);}
+.step-dot{width:20px; height:20px; border-radius:50%; background:var(--paper-raised); border:2px solid var(--ink-300); z-index:1; display:flex; align-items:center; justify-content:center;}
+.step.done .step-dot{background:var(--green-600); border-color:var(--green-600); color:#fff;}
+.step.current .step-dot{border-color:var(--brand-600); box-shadow:0 0 0 3px var(--brand-100);}
+.step-dot svg{width:11px; height:11px;}
+.step-label{font-size:11px; color:var(--ink-400); margin-top:6px; text-align:center; max-width:100px;}
+.step.current .step-label{color:var(--brand-600); font-weight:700;}
+.step.done .step-label{color:var(--ink-600);}
+
+.client-preview{
+  margin-top:14px; padding:10px 12px; border-radius:var(--radius-s);
+  background:var(--paper-sunken); border:1px dashed var(--ink-300);
+  display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--ink-600);
+}
+.client-preview strong{color:var(--ink-900); font-weight:600;}
+.client-preview .cp-label{
+  font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-400);
+  background:var(--paper-raised); border:1px solid var(--ink-300); border-radius:4px; padding:2px 6px; flex:0 0 auto;
+}
+
+.section-title{
+  font-family:var(--font-display); font-size:15px; font-weight:600; margin:26px 0 10px; color:var(--ink-900);
+  display:flex; align-items:center; gap:8px;
+}
+.section-total{margin-left:auto; font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:13px; color:var(--ink-600); font-weight:600;}
+
+.field-list{display:flex; flex-direction:column; gap:1px; border:1px solid var(--ink-200); border-radius:var(--radius-m); overflow:hidden; background:var(--ink-200);}
+.field-row{
+  display:grid; grid-template-columns:4px 1fr auto auto 30px; align-items:center; gap:14px;
+  background:var(--paper-raised); padding:12px 14px; cursor:pointer; text-align:left; border:none; width:100%; font-family:inherit;
+}
+.field-row:hover{background:var(--paper-sunken);}
+.field-row:focus-visible{outline:2px solid var(--brand-600); outline-offset:-2px;}
+.field-bar{align-self:stretch; border-radius:2px;}
+.field-bar.ai{background:var(--violet-600);}
+.field-bar.verified{background:var(--green-600);}
+.field-bar.locked{background:var(--gray-500);}
+.field-bar.editable{background:var(--brand-600);}
+.field-main{min-width:0;}
+.field-label{font-size:13.5px; font-weight:600; color:var(--ink-900);}
+.field-sub{font-size:11.5px; color:var(--ink-400); margin-top:1px;}
+.field-value{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:14.5px; font-weight:600; white-space:nowrap;}
+.state-chip{
+  display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:600; white-space:nowrap;
+}
+.state-chip svg{width:11px; height:11px;}
+.state-chip.ai{background:var(--violet-100); color:var(--violet-600);}
+.state-chip.verified{background:var(--green-100); color:var(--green-600);}
+.state-chip.locked{background:var(--gray-100); color:var(--ink-600);}
+.state-chip.editable{background:var(--brand-100); color:var(--brand-700);}
+.field-chevron{color:var(--ink-400); display:flex; align-items:center; justify-content:center;}
+.field-row svg.chev{width:15px; height:15px;}
+
+.legend{display:flex; gap:16px; flex-wrap:wrap; margin:18px 0 4px; padding:12px 14px; background:var(--paper-sunken); border-radius:var(--radius-m); border:1px solid var(--ink-200);}
+.legend-item{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-600);}
+.legend-dot{width:9px; height:9px; border-radius:2px;}
+
+/* ---------- Drawer ---------- */
+.scrim{position:fixed; inset:0; background:rgba(20,18,14,0.38); z-index:40; opacity:0; pointer-events:none; transition:opacity 0.18s ease;}
+.scrim.open{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; right:0; height:100vh; width:420px; max-width:92vw;
+  background:var(--paper-raised); border-left:1px solid var(--ink-200); box-shadow:var(--shadow-2);
+  z-index:41; transform:translateX(100%); transition:transform 0.22s ease;
+  display:flex; flex-direction:column;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{padding:18px 20px 14px; border-bottom:1px solid var(--ink-200); display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+.drawer-head h2{font-family:var(--font-display); font-size:17px; margin:0 0 3px; font-weight:600;}
+.drawer-head .sub{font-size:12px; color:var(--ink-400);}
+.drawer-close{background:none; border:none; color:var(--ink-400); cursor:pointer; padding:4px; border-radius:6px; flex:0 0 auto;}
+.drawer-close:hover{background:var(--paper-sunken); color:var(--ink-900);}
+.drawer-body{padding:18px 20px 28px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:20px;}
+
+.dr-value-box{
+  display:flex; align-items:baseline; justify-content:space-between; padding:12px 14px;
+  background:var(--paper-sunken); border-radius:var(--radius-m); border:1px solid var(--ink-200);
+}
+.dr-value-box .v{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:20px; font-weight:700;}
+.dr-block h3{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-400); margin:0 0 9px; font-weight:700;}
+
+.doc-mock{border:1px solid var(--ink-300); border-radius:var(--radius-s); background:var(--paper-sunken); padding:12px; font-family:var(--font-mono); font-size:10.5px; position:relative;}
+.doc-mock .doc-title{font-family:var(--font-body); font-weight:700; font-size:11.5px; color:var(--ink-600); margin-bottom:8px; display:flex; justify-content:space-between;}
+.doc-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+.doc-box{border:1px solid var(--ink-300); border-radius:3px; padding:5px 7px; background:var(--paper-raised); color:var(--ink-400);}
+.doc-box .k{font-size:8.5px; text-transform:uppercase; letter-spacing:0.05em;}
+.doc-box .val{font-size:11px; color:var(--ink-900); font-weight:600; margin-top:1px;}
+.doc-box.hl{border-color:var(--gold-500); box-shadow:0 0 0 2px var(--gold-100); background:var(--gold-100); color:var(--gold-500);}
+.doc-box.hl .val{color:var(--ink-900);}
+.doc-loc{font-size:11px; color:var(--ink-600); margin-top:9px; display:flex; align-items:center; gap:6px;}
+.doc-loc svg{width:12px; height:12px; color:var(--ink-400);}
+
+.trace-formula{font-family:var(--font-mono); font-size:12px; background:var(--paper-sunken); border:1px solid var(--ink-200); border-radius:var(--radius-s); padding:10px 12px; color:var(--ink-600); line-height:1.6;}
+.trace-formula .res{color:var(--ink-900); font-weight:700;}
+
+.conf-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.conf-bar{flex:1; height:7px; border-radius:99px; background:var(--ink-200); overflow:hidden;}
+.conf-bar-fill{height:100%; border-radius:99px;}
+.conf-pct{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-weight:700; font-size:13px; width:38px; text-align:right;}
+.rationale-list{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;}
+.rationale-list li{display:flex; gap:7px; font-size:12.5px; color:var(--ink-600); align-items:flex-start;}
+.rationale-list svg{width:13px; height:13px; color:var(--violet-600); flex:0 0 auto; margin-top:2px;}
+
+.provenance{font-size:12.5px; color:var(--ink-600); display:flex; gap:8px; align-items:flex-start;}
+.provenance svg{width:14px; height:14px; color:var(--ink-400); margin-top:1px; flex:0 0 auto;}
+
+.dr-actions{display:flex; gap:8px; margin-top:2px; flex-wrap:wrap;}
+.btn{
+  padding:8px 14px; border-radius:var(--radius-s); font-size:12.5px; font-weight:600; cursor:pointer; border:1px solid transparent;
+}
+.btn-primary{background:var(--green-600); color:#fff;}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-ghost{background:var(--paper-raised); border-color:var(--ink-300); color:var(--ink-600);}
+.btn-ghost:hover{border-color:var(--brand-600); color:var(--brand-600);}
+.btn-flag{background:var(--red-100); color:var(--red-600); border-color:var(--red-100);}
+
+.edit-inline{display:flex; gap:8px; align-items:center;}
+.edit-inline input{
+  flex:1; padding:8px 10px; border-radius:var(--radius-s); border:1px solid var(--brand-600);
+  font-family:var(--font-mono); font-size:14px; background:var(--paper-raised); color:var(--ink-900);
+}
+.corrected-note{font-size:11.5px; color:var(--green-600); background:var(--green-100); border-radius:var(--radius-s); padding:8px 10px; display:flex; gap:6px; align-items:flex-start;}
+.corrected-note svg{width:13px; height:13px; flex:0 0 auto; margin-top:1px;}
+.strike{text-decoration:line-through; color:var(--ink-400);}
+
+.locked-note{font-size:12.5px; color:var(--ink-600); background:var(--gray-100); border-radius:var(--radius-s); padding:10px 12px; display:flex; gap:8px;}
+.locked-note svg{width:14px; height:14px; color:var(--gray-500); flex:0 0 auto; margin-top:1px;}
+
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px); z-index:60;
+  background:var(--ink-900); color:var(--paper); padding:10px 18px; border-radius:999px; font-size:12.5px;
+  box-shadow:var(--shadow-2); opacity:0; pointer-events:none; transition:all 0.2s ease; display:flex; align-items:center; gap:8px;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast svg{width:14px; height:14px; color:var(--green-600);}
+
+.about-btn{
+  position:fixed; bottom:16px; right:16px; z-index:15;
+  background:var(--ink-900); color:var(--paper); border:none; padding:8px 14px; border-radius:999px;
+  font-size:11.5px; font-weight:600; cursor:pointer; box-shadow:var(--shadow-2); display:flex; align-items:center; gap:6px;
+}
+.about-btn svg{width:13px; height:13px;}
+.about-modal{position:fixed; inset:0; background:rgba(20,18,14,0.5); z-index:70; display:none; align-items:center; justify-content:center; padding:20px;}
+.about-modal.open{display:flex;}
+.about-card{background:var(--paper-raised); border-radius:var(--radius-l); max-width:520px; width:100%; padding:26px 28px; box-shadow:var(--shadow-2); max-height:84vh; overflow-y:auto;}
+.about-card h2{font-family:var(--font-display); margin:0 0 12px; font-size:20px;}
+.about-card h3{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-400); margin:18px 0 6px;}
+.about-card p, .about-card li{font-size:13px; color:var(--ink-600); line-height:1.6;}
+.about-card ul{margin:0; padding-left:18px;}
+.about-close{float:right; background:none; border:none; color:var(--ink-400); cursor:pointer; font-size:18px; line-height:1;}
+
+@media (max-width:860px){
+  .rail{position:fixed; left:-260px; z-index:50; transition:left 0.2s ease;}
+  .rail.open{left:0;}
+  .rail-toggle{display:flex;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .content{padding:18px 14px 60px;}
+  .row-card{grid-template-columns:5px 1fr;}
+  .row-side{border-left:none; border-top:1px solid var(--ink-200); align-items:flex-start; flex-direction:row; justify-content:space-between;}
+}
+</style>
+
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="rail-mark">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="5" stroke="currentColor" stroke-width="1.6" style="color:var(--brand-600)"/><path d="M7 9h12M7 13h12M7 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--brand-600)"/></svg>
+      <div>
+        <div class="rail-mark-text">Ledgerline</div>
+        <div class="rail-mark-sub">Cascade Tax Advisors</div>
+      </div>
+    </div>
+    <nav class="rail-nav">
+      <button class="rail-link active" data-nav="dashboard">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10.5 10 4l7 6.5M5 9v7h10V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Dashboard
+      </button>
+      <button class="rail-link" data-nav="dashboard">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 3h7l3 3v11H5V3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h4M8 12h4M8 15h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Returns
+      </button>
+    </nav>
+    <div class="rail-spacer"></div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="rail-user" style="flex:1;">
+        <div class="avatar">SC</div>
+        <div>
+          <div class="rail-user-name">Sarah Chen</div>
+          <div class="rail-user-role">Senior Preparer</div>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle color theme">
+        <svg id="themeIcon" viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M10 2v2M10 16v2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M2 10h2M16 10h2M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="rail-toggle" id="railToggle" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="crumbs" id="crumbs"></div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" aria-hidden="true"></div>
+<div class="rail-scrim" id="railScrim"></div>
+
+<button class="about-btn" id="aboutBtn">
+  <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.5v.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  What's real here?
+</button>
+
+<div class="about-modal" id="aboutModal">
+  <div class="about-card">
+    <button class="about-close" id="aboutClose" aria-label="Close">&times;</button>
+    <h2>What's real vs. simulated</h2>
+    <p>This is a frontend prototype built for the AI Engineer case study, covering: <strong>Actionable Dashboard (07)</strong>, <strong>Source Document Traceability (01)</strong>, <strong>Trustworthy AI (10)</strong>, <strong>Clickable vs. Editable (08)</strong>, and <strong>Return Status &amp; Progress (06)</strong>.</p>
+    <h3>Real / working</h3>
+    <ul>
+      <li>All navigation, filtering, search, sorting, and the priority queue ranking logic (runs client-side against the mock dataset).</li>
+      <li>The field drawer: click any field to see its source, its AI confidence &amp; rationale, or its calculation — and edit or override values, which updates state live.</li>
+      <li>The status stepper and its staff-vs-client label mapping.</li>
+    </ul>
+    <h3>Simulated</h3>
+    <ul>
+      <li>No real OCR, tax engine, or AI model. Source documents are styled mockups; confidence scores and rationale are hand-authored fake data.</li>
+      <li>No backend — all ~15 returns and their fields live in a JS object and reset on reload.</li>
+      <li>No real auth — single hardcoded preparer, "Sarah Chen."</li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ ICONS ============ */
+const ICON = {
+  sparkle:'<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 11.6 7.9 17 9.5 11.6 11.1 10 16.5 8.4 11.1 3 9.5 8.4 7.9 10 2.5Z" fill="currentColor"/></svg>',
+  check:'<svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5 8 14.5 16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock:'<svg viewBox="0 0 20 20" fill="none"><rect x="4.5" y="9" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" stroke="currentColor" stroke-width="1.6"/></svg>',
+  pencil:'<svg viewBox="0 0 20 20" fill="none"><path d="M13.5 3.5 16.5 6.5 7 16 3 17l1-4L13.5 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  chev:'<svg class="chev" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pin:'<svg viewBox="0 0 20 20" fill="none"><path d="M10 17.5s6-5.2 6-9.7A6 6 0 0 0 4 7.8c0 4.5 6 9.7 6 9.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="7.8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>',
+  doc:'<svg viewBox="0 0 20 20" fill="none"><path d="M5.5 3h6l3 3v11h-9V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  flame:'<svg viewBox="0 0 20 20" fill="none"><path d="M10 17c-3 0-5-2-5-4.6C5 9.5 8 8 8 5c2 1 5 3.5 5 7.4C13 15 12.5 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  close:'<svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  search:'<svg viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.2" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l-3.4-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+};
+
+/* ============ DATA ============ */
+const STAGES = ["Data Collection","Under Review","Client Questions","Ready to File","Filed"];
+const CLIENT_STAGE_LABEL = [
+  "We're gathering your documents",
+  "Your preparer is reviewing everything",
+  "We need something from you",
+  "Final review — almost ready to file",
+  "Filed with the IRS"
+];
+
+function seeded(seed){
+  let s = seed % 2147483647; if (s<=0) s += 2147483646;
+  return function(){ s = (s*16807)%2147483647; return (s-1)/2147483646; };
+}
+function hashStr(str){ let h=0; for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))|0;} return Math.abs(h)||1; }
+function fmt(n){ return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtInt(n){ return n.toLocaleString("en-US"); }
+
+const FIELD_POOL = [
+  {label:"Wages (W-2, Box 1)", section:"Income", doc:"W-2", range:[38000,98000]},
+  {label:"Interest Income (1099-INT)", section:"Income", doc:"1099-INT", range:[80,1800]},
+  {label:"Dividend Income (1099-DIV)", section:"Income", doc:"1099-DIV", range:[200,4200]},
+  {label:"Property Tax Paid", section:"Deductions", doc:"County Tax Bill", range:[2100,9800]},
+  {label:"Mortgage Interest (1098)", section:"Deductions", doc:"Form 1098", range:[3200,14200]},
+  {label:"Charitable Contributions", section:"Deductions", doc:"Donation Receipts", range:[150,4000]},
+  {label:"HSA Contribution", section:"Adjustments", doc:"Form 5498-SA", range:[500,4150]},
+  {label:"Estimated Tax Payments", section:"Payments", doc:"Payment Confirmations", range:[1000,9000]}
+];
+
+/* Rich, hand-authored fields for the "hero" returns used to demo traceability + trust */
+function heroFieldsMarcus(){
+  return [
+    {id:"f1", section:"Income", label:"Wages (W-2, Box 1)", value:58240.00, state:"verified",
+      verifiedBy:"Sarah Chen", verifiedOn:"Jul 18, 2026",
+      source:{doc:"W-2 — Foothill Logistics Inc.", page:"Page 1 of 1", type:"w2",
+        boxes:[["Box 1 · Wages",58240.00,true],["Box 2 · Fed. tax withheld",6104.11,false],["Box 3 · SS wages",58240.00,false],["Box 17 · State tax",1822.40,false]]},
+      formula:"W-2 Box 1 → Form 1040, Line 1a — no adjustment.",
+      confidence:99, rationale:["Exact match to a single, unambiguous box on a standard W-2.","Employer EIN matches prior-year return.","No manual entry required."]},
+    {id:"f2", section:"Income", label:"Interest Income (1099-INT)", value:412.18, state:"ai",
+      source:{doc:"1099-INT — Cascade Credit Union", page:"Page 1 of 1", type:"1099int",
+        boxes:[["Box 1 · Interest income",412.18,true],["Box 4 · Fed. tax withheld",0.00,false]]},
+      formula:"1099-INT Box 1 → Schedule B → Form 1040, Line 2b.",
+      confidence:97, rationale:["Payer name and TIN matched cleanly to OCR text.","Amount format matched a currency pattern with high certainty."]},
+    {id:"f3", section:"Income", label:"Schedule C Gross Receipts", value:34900.00, state:"ai",
+      source:{doc:"RideShare Annual Earnings Summary", page:"Page 2 of 3", type:"summary",
+        boxes:[["Jan – Sep total",26175.00,true],["Reporting period",'9 of 12 mo.',false],["Extrapolated annual",34900.00,true]]},
+      formula:"9-month total $26,175.00 ÷ 9 × 12 = $34,900.00 (extrapolated).",
+      confidence:74, rationale:["Only 9 of 12 monthly statements were uploaded — Oct–Dec extrapolated from the year-to-date average.","Flagged for your review: ask client for the 3 missing monthly statements before filing.","Extrapolation is a straight-line average; it does not account for seasonal ride-share demand."]},
+    {id:"f4", section:"Deductions", label:"Vehicle Expense — Standard Mileage", value:9318.00, state:"editable",
+      enteredBy:"Marcus Webb (client)", enteredOn:"Jul 12, 2026",
+      formula:"14,720 business miles × $0.655 IRS standard rate = $9,637.60 → adjusted to $9,318.00 after 3.3% personal-use correction client applied.",
+      note:"Client self-reported mileage log; not AI-derived."},
+    {id:"f5", section:"Income", label:"Net Capital Gain (1099-B)", value:2140.00, state:"verified",
+      verifiedBy:"Sarah Chen", verifiedOn:"Jul 19, 2026",
+      source:{doc:"Consolidated 1099-B — Meridian Brokerage", page:"Page 3 of 5", type:"1099b",
+        boxes:[["Lot 1 · AAPL (ST)",860.00,false],["Lot 2 · MSFT (ST)",640.00,false],["Lot 3 · VTI (ST)",640.00,false],["Net short-term gain",2140.00,true]]},
+      formula:"Sum of 3 short-term lots (proceeds − basis) = $2,140.00 → Schedule D, Line 1b.",
+      confidence:95, rationale:["All 3 lots matched cost-basis data provided by the broker.","No wash-sale adjustments detected."]},
+    {id:"f6", section:"Deductions", label:"Qualified Business Income Deduction", value:6982.00, state:"locked",
+      formula:"20% × Schedule C net qualified business income ($34,910) = $6,982.00. Taxable income is below the phase-out threshold, so no limitation applies.",
+      note:"Calculated field — updates automatically if income above changes."}
+  ];
+}
+function heroFieldsPriya(){
+  return [
+    {id:"f1", section:"Income", label:"Wages (W-2, Box 1)", value:91204.00, state:"verified",
+      verifiedBy:"Sarah Chen", verifiedOn:"Jul 15, 2026",
+      source:{doc:"W-2 — Northgate Design Studio", page:"Page 1 of 1", type:"w2",
+        boxes:[["Box 1 · Wages",91204.00,true],["Box 2 · Fed. tax withheld",13980.55,false],["Box 3 · SS wages",91204.00,false]]},
+      formula:"W-2 Box 1 → Form 1040, Line 1a — no adjustment.",
+      confidence:99, rationale:["Single employer, clean OCR match, matches prior year employer."]},
+    {id:"f2", section:"Deductions", label:"Mortgage Interest (1098)", value:11204.32, state:"ai",
+      source:{doc:"Form 1098 — Meridian Home Lending", page:"Page 1 of 1", type:"1098",
+        boxes:[["Box 1 · Mortgage interest",11204.32,true],["Box 5 · Mortgage insurance",0.00,false],["Box 10 · Property tax",6820.00,false]]},
+      formula:"Form 1098 Box 1 → Schedule A, Line 8a.",
+      confidence:98, rationale:["Clear single-box match.","Lender name matches document filed last year."]},
+    {id:"f3", section:"Deductions", label:"Charitable Contributions", value:2500.00, state:"editable",
+      enteredBy:"Priya Raman (client)", enteredOn:"Jul 10, 2026",
+      formula:"Sum of 4 receipts uploaded by client (cash + non-cash, under $250 each — no additional substantiation required).",
+      note:"Client self-reported; not AI-derived."},
+    {id:"f4", section:"Adjustments", label:"Student Loan Interest Deduction", value:2500.00, state:"locked",
+      formula:"Interest paid was $2,840 but capped at the $2,500 statutory maximum per IRC §221(b)(1).",
+      note:"Calculated field — capped by law, not editable."}
+  ];
+}
+function heroFieldsWhitfield(){
+  return [
+    {id:"f1", section:"Income", label:"Rental Income — 214 Larkspur Ave", value:24600.00, state:"ai",
+      source:{doc:"Rent Roll & Bank Deposits — Larkspur Property", page:"Page 1 of 4", type:"summary",
+        boxes:[["12 monthly deposits",24600.00,true],["Avg. monthly rent",2050.00,false]]},
+      formula:"Sum of 12 monthly bank deposits tagged \"rent\" → Schedule E, Line 3.",
+      confidence:82, rationale:["Reported income is 22% below last year's comparable for this property — worth confirming with the client before filing.","All 12 months have a matching deposit; no gaps detected."]},
+    {id:"f2", section:"Deductions", label:"Depreciation — Residential Rental (27.5-yr)", value:8218.00, state:"locked",
+      formula:"$226,000 depreciable basis ÷ 27.5 years (MACRS straight-line, mid-month convention) = $8,218.00.",
+      note:"Calculated field per IRS Pub. 946 tables."},
+    {id:"f3", section:"Deductions", label:"Property Tax — Larkspur Ave", value:5140.00, state:"ai",
+      source:{doc:"County Tax Statement — Larkspur Ave", page:"Page 1 of 1", type:"summary",
+        boxes:[["Annual property tax",5140.00,true],["Parcel ID","44-091-228",false]]},
+      formula:"County tax statement, annual total → Schedule E, Line 16.",
+      confidence:96, rationale:["Parcel ID matches property address on file."]},
+    {id:"f4", section:"Deductions", label:"Repairs & Maintenance", value:1860.00, state:"editable",
+      enteredBy:"Della Whitfield (client)", enteredOn:"Jul 14, 2026",
+      formula:"Sum of 6 uploaded receipts (plumbing, HVAC service, gutter repair).",
+      note:"Client self-reported; not AI-derived."}
+  ];
+}
+
+function generatedFields(returnId){
+  const rnd = seeded(hashStr(returnId));
+  const count = 4 + Math.floor(rnd()*3);
+  const used = new Set();
+  const fields = [];
+  const states = ["ai","ai","verified","editable","locked"];
+  while(fields.length < count){
+    const idx = Math.floor(rnd()*FIELD_POOL.length);
+    if(used.has(idx)) continue;
+    used.add(idx);
+    const tpl = FIELD_POOL[idx];
+    const val = Math.round((tpl.range[0] + rnd()*(tpl.range[1]-tpl.range[0])) * 100) / 100;
+    const state = states[Math.floor(rnd()*states.length)];
+    const f = {id:"g"+idx, section:tpl.section, label:tpl.label, value:val, state};
+    if(state === "ai" || state === "verified"){
+      f.confidence = 80 + Math.floor(rnd()*19);
+      f.rationale = ["Extracted from "+tpl.doc+" with a clean single-field match.","Format and payer/issuer details matched expected patterns."];
+      f.source = {doc:tpl.doc, page:"Page 1 of 1", type:"summary", boxes:[[tpl.label, val, true]]};
+      f.formula = tpl.doc+" → return field, no adjustment.";
+      if(state === "verified"){ f.verifiedBy = "Sarah Chen"; f.verifiedOn = "Jul 2026"; }
+    } else if(state === "editable"){
+      f.enteredBy = "Client"; f.enteredOn = "Jul 2026";
+      f.formula = "Entered directly by client during intake.";
+      f.note = "Client self-reported; not AI-derived.";
+    } else {
+      f.formula = "Calculated automatically from related return fields.";
+      f.note = "Calculated field — not directly editable.";
+    }
+    fields.push(f);
+  }
+  return fields;
+}
+
+const NAMES = ["Marcus Webb","Priya Raman","Della & Marcus Whitfield","Jonah Ferris","Elena Marsh-Kato","Boone & Rita Callahan","Yusuf Idris","Camille Torres","The Hargrove Family Trust","Nadia Petrossian","Grant & Wei Lundqvist","Oscar Delgado","Fern Ridge Landscaping LLC","Talia Osei","Colm Brennan"];
+const OWNERS = ["Sarah Chen","Sarah Chen","Sarah Chen","Jordan Lee","Priya Nair","Sarah Chen"];
+const ENTITY = ["1040","1040","1040","1120-S","1065","1040"];
+
+function buildReturns(){
+  const list = [];
+  const rnd = seeded(42);
+  const specs = [
+    {client:"Marcus Webb", entity:"1040", stage:1, deadline:2, blockers:["Missing 3 monthly ride-share statements"], aiFlags:1, waiting:false, owner:"Sarah Chen", fields:heroFieldsMarcus, why:"Deadline in 2 days · AI flagged low-confidence income extrapolation"},
+    {client:"Della & Marcus Whitfield", entity:"1040", stage:2, deadline:5, blockers:["Awaiting 1099-MISC from property manager"], aiFlags:1, waiting:true, owner:"Sarah Chen", fields:heroFieldsWhitfield, why:"Client hasn't responded in 4 days · rental income 22% below last year"},
+    {client:"Priya Raman", entity:"1040", stage:3, deadline:11, blockers:[], aiFlags:0, waiting:false, owner:"Sarah Chen", fields:heroFieldsPriya, why:"Ready for final sign-off — no open items"},
+  ];
+  specs.forEach((s,i)=>{
+    list.push({
+      id:"R-10"+(40+i), client:s.client, entity:s.entity, year:2025, stage:s.stage,
+      blockers:s.blockers, aiFlags:s.aiFlags, waiting:s.waiting, owner:s.owner,
+      deadline:s.deadline, why:s.why, getFields:s.fields
+    });
+  });
+  for(let i=0;i<11;i++){
+    const client = NAMES[(i+3)%NAMES.length];
+    const entity = ENTITY[Math.floor(rnd()*ENTITY.length)];
+    const owner = OWNERS[Math.floor(rnd()*OWNERS.length)];
+    const stage = Math.floor(rnd()*5);
+    const deadline = Math.floor(rnd()*30)-3;
+    const blockerPool = ["Awaiting signed engagement letter","Missing Schedule K-1 from partnership","Client hasn't uploaded 1099-NEC","Waiting on prior-year return copy","Missing spouse's W-2"];
+    const blockers = rnd() < 0.4 ? [blockerPool[Math.floor(rnd()*blockerPool.length)]] : [];
+    const aiFlags = rnd() < 0.3 ? 1 + Math.floor(rnd()*2) : 0;
+    const waiting = rnd() < 0.25;
+    let why = "On track — no action needed right now";
+    if(deadline <= 3 && deadline >= 0) why = "Deadline in "+deadline+" day"+(deadline===1?"":"s")+" — needs attention";
+    else if(deadline < 0) why = "Deadline passed "+Math.abs(deadline)+" day"+(Math.abs(deadline)===1?"":"s")+" ago";
+    else if(blockers.length) why = "Blocked: "+blockers[0];
+    else if(aiFlags) why = "AI flagged "+aiFlags+" item"+(aiFlags===1?"":"s")+" for review";
+    else if(stage===3) why = "Ready for final review";
+    const id = "R-11"+(20+i);
+    list.push({id, client, entity, year:2025, stage, blockers, aiFlags, waiting, owner, deadline, why, getFields:()=>generatedFields(id)});
+  }
+  return list;
+}
+const RETURNS = buildReturns();
+
+function priorityScore(r){
+  let score = 0;
+  if(r.deadline < 0) score += 200 + Math.abs(r.deadline)*3;
+  else if(r.deadline <= 14) score += (14 - r.deadline) * 6;
+  score += r.blockers.length * 18;
+  score += r.aiFlags * 14;
+  if(r.waiting) score += 10;
+  if(r.stage === 3) score += 8;
+  return score;
+}
+function urgencyClass(r){
+  if(r.deadline <= 3) return "critical";
+  if(r.deadline <= 10) return "soon";
+  return "";
+}
+
+/* ============ STATE ============ */
+const state = { view:"dashboard", returnId:null, filter:"all", search:"", scope:"mine", sort:"priority" };
+
+/* ============ RENDER: DASHBOARD ============ */
+function statCount(pred){ return RETURNS.filter(pred).length; }
+
+function renderDashboard(){
+  const crumbs = document.getElementById("crumbs");
+  crumbs.innerHTML = '<span class="current">Dashboard</span>';
+
+  let rows = RETURNS.slice();
+  if(state.scope === "mine") rows = rows.filter(r=>r.owner==="Sarah Chen");
+  if(state.filter === "urgent") rows = rows.filter(r=>r.deadline<=3);
+  if(state.filter === "blocked") rows = rows.filter(r=>r.blockers.length>0);
+  if(state.filter === "ai") rows = rows.filter(r=>r.aiFlags>0);
+  if(state.filter === "waiting") rows = rows.filter(r=>r.waiting);
+  if(state.search){
+    const q = state.search.toLowerCase();
+    rows = rows.filter(r=>r.client.toLowerCase().includes(q) || r.id.toLowerCase().includes(q));
+  }
+  if(state.sort === "priority") rows.sort((a,b)=>priorityScore(b)-priorityScore(a));
+  else if(state.sort === "deadline") rows.sort((a,b)=>a.deadline-b.deadline);
+  else if(state.sort === "client") rows.sort((a,b)=>a.client.localeCompare(b.client));
+
+  const urgentN = statCount(r=>r.deadline<=3 && r.owner==="Sarah Chen");
+  const blockedN = statCount(r=>r.blockers.length>0 && r.owner==="Sarah Chen");
+  const aiN = statCount(r=>r.aiFlags>0 && r.owner==="Sarah Chen");
+  const readyN = statCount(r=>r.stage===3 && r.owner==="Sarah Chen");
+
+  const html = `
+    <div class="page-head">
+      <h1>Good afternoon, Sarah.</h1>
+      <p>${urgentN} return${urgentN===1?"":"s"} need attention in the next 3 days. Here's what to work on first.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-tile urgent"><div class="n">${urgentN}</div><div class="l">Due within 3 days</div></div>
+      <div class="stat-tile blocked"><div class="n">${blockedN}</div><div class="l">Blocked on someone else</div></div>
+      <div class="stat-tile ai"><div class="n">${aiN}</div><div class="l">AI flagged for review</div></div>
+      <div class="stat-tile"><div class="n">${readyN}</div><div class="l">Ready for final sign-off</div></div>
+    </div>
+    <div class="toolbar">
+      <div class="chip-row" id="filterChips">
+        ${["all","urgent","blocked","ai","waiting"].map(f=>`<button class="chip ${state.filter===f?"active":""}" data-filter="${f}">${
+          {all:"All",urgent:"Urgent",blocked:"Blocked",ai:"AI flagged",waiting:"Awaiting client"}[f]
+        }</button>`).join("")}
+      </div>
+      <div class="search-wrap">${ICON.search}<input id="searchInput" type="text" placeholder="Search client or return ID…" value="${state.search}" /></div>
+      <div class="seg" id="scopeSeg">
+        <button data-scope="mine" class="${state.scope==="mine"?"active":""}">My queue</button>
+        <button data-scope="firm" class="${state.scope==="firm"?"active":""}">Firm-wide</button>
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="priority" ${state.sort==="priority"?"selected":""}>Sort: Priority</option>
+        <option value="deadline" ${state.sort==="deadline"?"selected":""}>Sort: Deadline</option>
+        <option value="client" ${state.sort==="client"?"selected":""}>Sort: Client name</option>
+      </select>
+    </div>
+    <div class="queue" id="queue">
+      ${rows.length ? rows.map(r=>renderRow(r)).join("") : '<div class="empty-state">No returns match these filters.</div>'}
+    </div>
+  `;
+  document.getElementById("content").innerHTML = html;
+  wireDashboardEvents();
+}
+
+function renderRow(r){
+  const uc = urgencyClass(r);
+  const deadlineText = r.deadline < 0 ? `${Math.abs(r.deadline)}d overdue` : (r.deadline===0 ? "Due today" : `${r.deadline}d left`);
+  const initials = r.owner.split(" ").map(w=>w[0]).join("").slice(0,2);
+  return `
+  <div class="row-card" data-open="${r.id}" tabindex="0" role="button">
+    <div class="urgency-stripe ${uc}"></div>
+    <div class="row-body">
+      <div class="row-top">
+        <span class="row-client">${r.client}</span>
+        <span class="row-meta">${r.id} · Form ${r.entity} · ${r.year}</span>
+        <span class="badge stage">${STAGES[r.stage]}</span>
+      </div>
+      <div class="row-why">${ICON.flame}${r.why}</div>
+      <div class="row-badges">
+        ${r.blockers.length ? `<span class="badge blocked">${ICON.lock} ${r.blockers.length} blocker${r.blockers.length>1?"s":""}</span>` : ""}
+        ${r.aiFlags ? `<span class="badge ai">${ICON.sparkle} ${r.aiFlags} AI flag${r.aiFlags>1?"s":""}</span>` : ""}
+        ${r.waiting ? `<span class="badge waiting">Awaiting client</span>` : ""}
+      </div>
+    </div>
+    <div class="row-side">
+      <div class="row-deadline ${uc}">${deadlineText}</div>
+      <div class="row-owner"><span class="mini-avatar">${initials}</span>${r.owner}</div>
+    </div>
+  </div>`;
+}
+
+function wireDashboardEvents(){
+  document.querySelectorAll("[data-open]").forEach(el=>{
+    el.addEventListener("click", ()=>openReturn(el.getAttribute("data-open")));
+    el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openReturn(el.getAttribute("data-open")); }});
+  });
+  document.querySelectorAll("[data-filter]").forEach(el=>{
+    el.addEventListener("click", ()=>{ state.filter = el.getAttribute("data-filter"); renderDashboard(); });
+  });
+  document.querySelectorAll("[data-scope]").forEach(el=>{
+    el.addEventListener("click", ()=>{ state.scope = el.getAttribute("data-scope"); renderDashboard(); });
+  });
+  const si = document.getElementById("searchInput");
+  si.addEventListener("input", ()=>{ state.search = si.value; renderDashboard(); document.getElementById("searchInput").focus(); document.getElementById("searchInput").setSelectionRange(state.search.length,state.search.length); });
+  document.getElementById("sortSelect").addEventListener("change", e=>{ state.sort = e.target.value; renderDashboard(); });
+}
+
+/* ============ RENDER: RETURN REVIEW ============ */
+function openReturn(id){
+  state.view = "return";
+  state.returnId = id;
+  renderReturn();
+  window.scrollTo(0,0);
+}
+
+function fieldStateMeta(s){
+  return {
+    ai:{icon:ICON.sparkle, label:"AI-extracted", bar:"ai", chip:"ai"},
+    verified:{icon:ICON.check, label:"Verified", bar:"verified", chip:"verified"},
+    locked:{icon:ICON.lock, label:"Locked", bar:"locked", chip:"locked"},
+    editable:{icon:ICON.pencil, label:"Editable", bar:"editable", chip:"editable"}
+  }[s];
+}
+
+function renderReturn(){
+  const r = RETURNS.find(x=>x.id===state.returnId);
+  const fields = r._fields || (r._fields = r.getFields());
+  const crumbs = document.getElementById("crumbs");
+  crumbs.innerHTML = `<button data-back>Dashboard</button><span>/</span><span class="current">${r.client}</span>`;
+  document.querySelector("[data-back]").addEventListener("click", ()=>{ state.view="dashboard"; renderDashboard(); });
+
+  const sections = ["Income","Deductions","Adjustments","Payments"].filter(sec=>fields.some(f=>f.section===sec));
+
+  const stepperHtml = STAGES.map((s,i)=>{
+    const cls = i<r.stage ? "done" : (i===r.stage ? "current" : "");
+    return `<div class="step ${cls}"><div class="step-line"></div><div class="step-dot">${i<r.stage?ICON.check:""}</div><div class="step-label">${s}</div></div>`;
+  }).join("");
+
+  const sectionsHtml = sections.map(sec=>{
+    const rows = fields.filter(f=>f.section===sec);
+    const total = rows.reduce((sum,f)=>sum+f.value,0);
+    return `
+      <div class="section-title">${sec}<span class="section-total">${fmt(total)}</span></div>
+      <div class="field-list">
+        ${rows.map(f=>{
+          const m = fieldStateMeta(f.state);
+          return `<button class="field-row" data-field="${f.id}">
+            <div class="field-bar ${m.bar}"></div>
+            <div class="field-main">
+              <div class="field-label">${f.label}</div>
+              <div class="field-sub">${f.state==="editable"?("Entered by "+f.enteredBy):f.state==="locked"?"Calculated field":(f.source?f.source.doc:"")}</div>
+            </div>
+            <div class="field-value">${fmt(f.value)}</div>
+            <div class="state-chip ${m.chip}">${m.icon}${m.label}</div>
+            <div class="field-chevron">${ICON.chev}</div>
+          </button>`;
+        }).join("")}
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="return-head">
+      <div class="return-head-top">
+        <div class="return-title">
+          <h1>${r.client}</h1>
+          <div class="sub">${r.id} · Form ${r.entity} · Tax year ${r.year} · Preparer: ${r.owner}</div>
+        </div>
+        <div class="return-flags">
+          ${r.blockers.map(b=>`<span class="badge blocked">${ICON.lock} ${b}</span>`).join("")}
+          ${r.aiFlags?`<span class="badge ai">${ICON.sparkle} ${r.aiFlags} AI flag${r.aiFlags>1?"s":""}</span>`:""}
+        </div>
+      </div>
+      <div class="stepper">${stepperHtml}</div>
+      <div class="client-preview">
+        <span class="cp-label">Client sees</span>
+        <span>"<strong>${CLIENT_STAGE_LABEL[r.stage]}</strong>" — this is the plain-language version shown on ${r.client.split(" ")[0]}'s side, regardless of which internal stage label staff use.</span>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--violet-600)"></span>AI-extracted, not yet reviewed</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--green-600)"></span>Verified by a preparer</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--brand-600)"></span>Editable — client or staff entered</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--gray-500)"></span>Locked — calculated, can't be typed into</div>
+    </div>
+    ${sectionsHtml}
+  `;
+  document.querySelectorAll("[data-field]").forEach(el=>{
+    el.addEventListener("click", ()=>openDrawer(r, el.getAttribute("data-field")));
+  });
+}
+
+/* ============ DRAWER ============ */
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("scrim").classList.remove("open");
+  document.getElementById("drawer").setAttribute("aria-hidden","true");
+}
+document.getElementById("scrim").addEventListener("click", closeDrawer);
+
+function confColor(c){
+  if(c>=90) return "var(--green-600)";
+  if(c>=75) return "var(--gold-500)";
+  return "var(--red-600)";
+}
+
+function docMockHtml(src){
+  return `<div class="doc-mock">
+    <div class="doc-title"><span>${ICON.doc} ${src.doc}</span><span>${src.page}</span></div>
+    <div class="doc-grid">
+      ${src.boxes.map(([k,v,hl])=>`<div class="doc-box ${hl?"hl":""}"><div class="k">${k}</div><div class="val">${typeof v==="number"?fmt(v):v}</div></div>`).join("")}
+    </div>
+    <div class="doc-loc">${ICON.pin} Highlighted box is the value pulled into this field</div>
+  </div>`;
+}
+
+function openDrawer(r, fieldId){
+  const fields = r._fields;
+  const f = fields.find(x=>x.id===fieldId);
+  const m = fieldStateMeta(f.state);
+  const drawer = document.getElementById("drawer");
+
+  let body = `<div class="dr-value-box"><div><div style="font-size:11px;color:var(--ink-400);margin-bottom:2px;">${f.state==="editable"?"Current value":"Field value"}</div><div class="v">${fmt(f.value)}</div></div><div class="state-chip ${m.chip}">${m.icon}${m.label}</div></div>`;
+
+  if(f.source){
+    body += `<div class="dr-block"><h3>Traced to source</h3>${docMockHtml(f.source)}
+      <div class="trace-formula" style="margin-top:10px;">${f.formula}</div>
+    </div>`;
+  } else if(f.formula){
+    body += `<div class="dr-block"><h3>${f.state==="locked"?"How this was calculated":"How this was entered"}</h3>
+      <div class="trace-formula">${f.formula}</div>
+      ${f.note?`<div class="${f.state==='locked'?'locked-note':'provenance'}" style="margin-top:10px;">${f.state==='locked'?ICON.lock:ICON.pencil} ${f.note}</div>`:""}
+    </div>`;
+  }
+
+  if(f.state==="ai" || (f.state==="verified" && f.confidence)){
+    const c = f.confidence;
+    body += `<div class="dr-block"><h3>AI confidence</h3>
+      <div class="conf-row"><div class="conf-bar"><div class="conf-bar-fill" style="width:${c}%; background:${confColor(c)}"></div></div><div class="conf-pct" style="color:${confColor(c)}">${c}%</div></div>
+      <ul class="rationale-list">${f.rationale.map(x=>`<li>${ICON.sparkle}${x}</li>`).join("")}</ul>
+    </div>`;
+  }
+
+  if(f.state==="verified" && f.verifiedBy){
+    body += `<div class="provenance">${ICON.check} Verified by <strong>${f.verifiedBy}</strong> on ${f.verifiedOn}</div>`;
+  }
+  if(f.state==="editable" && f.enteredBy){
+    body += `<div class="provenance">${ICON.pencil} Entered by <strong>${f.enteredBy}</strong> on ${f.enteredOn}</div>`;
+  }
+
+  body += `<div id="drActionArea"></div>`;
+
+  drawer.innerHTML = `
+    <div class="drawer-head">
+      <div><h2>${f.label}</h2><div class="sub">${r.client} · ${r.id}</div></div>
+      <button class="drawer-close" id="drClose" aria-label="Close">${ICON.close}</button>
+    </div>
+    <div class="drawer-body">${body}</div>
+  `;
+  document.getElementById("drClose").addEventListener("click", closeDrawer);
+  drawer.classList.add("open");
+  document.getElementById("scrim").classList.add("open");
+  drawer.setAttribute("aria-hidden","false");
+
+  renderDrawerActions(r, f);
+}
+
+function renderDrawerActions(r, f){
+  const area = document.getElementById("drActionArea");
+  if(!area) return;
+  if(f.state === "ai"){
+    area.innerHTML = `<div class="dr-actions">
+      <button class="btn btn-primary" id="acceptBtn">${ICON.check} Accept as correct</button>
+      <button class="btn btn-ghost" id="editBtn">${ICON.pencil} Edit value</button>
+      <button class="btn btn-flag" id="flagBtn">Flag for review</button>
+    </div>`;
+    document.getElementById("acceptBtn").addEventListener("click", ()=>{
+      f.state = "verified"; f.verifiedBy = "Sarah Chen"; f.verifiedOn = "Just now";
+      showToast("Marked as verified"); openDrawer(r, f.id); renderReturn();
+    });
+    document.getElementById("editBtn").addEventListener("click", ()=> renderEditMode(r,f));
+    document.getElementById("flagBtn").addEventListener("click", ()=>{
+      showToast("Flagged for a second reviewer"); closeDrawer();
+    });
+  } else if(f.state === "editable"){
+    area.innerHTML = `<div class="dr-actions"><button class="btn btn-ghost" id="editBtn">${ICON.pencil} Edit value</button></div>`;
+    document.getElementById("editBtn").addEventListener("click", ()=> renderEditMode(r,f));
+  } else if(f.state === "verified" && f._corrected){
+    area.innerHTML = `<div class="corrected-note">${ICON.check} You corrected the AI's original value of <span class="strike">${fmt(f._originalValue)}</span></div>`;
+  }
+}
+
+function renderEditMode(r,f){
+  const area = document.getElementById("drActionArea");
+  area.innerHTML = `<div class="dr-block"><h3>New value</h3>
+    <div class="edit-inline">
+      <input type="text" id="editInput" value="${f.value.toFixed(2)}" inputmode="decimal" />
+      <button class="btn btn-primary" id="saveEdit">Save</button>
+      <button class="btn btn-ghost" id="cancelEdit">Cancel</button>
+    </div>
+  </div>`;
+  document.getElementById("cancelEdit").addEventListener("click", ()=> openDrawer(r,f.id));
+  document.getElementById("saveEdit").addEventListener("click", ()=>{
+    const val = parseFloat(document.getElementById("editInput").value);
+    if(isNaN(val)) { showToast("Enter a valid number"); return; }
+    if(!f._originalValue) f._originalValue = f.value;
+    f.value = val;
+    if(f.state === "ai"){ f._corrected = true; f.state = "verified"; f.verifiedBy = "Sarah Chen"; f.verifiedOn = "Just now"; }
+    showToast("Value updated");
+    openDrawer(r,f.id);
+    renderReturn();
+  });
+}
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.innerHTML = ICON.check + " " + msg;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ============ NAV / MISC ============ */
+document.querySelectorAll("[data-nav]").forEach(el=>{
+  el.addEventListener("click", ()=>{ state.view="dashboard"; renderDashboard(); closeRail(); });
+});
+
+function closeRail(){
+  document.getElementById("rail").classList.remove("open");
+  document.getElementById("railScrim").classList.remove("open");
+}
+document.getElementById("railToggle").addEventListener("click", ()=>{
+  document.getElementById("rail").classList.add("open");
+  document.getElementById("railScrim").classList.add("open");
+});
+document.getElementById("railScrim").addEventListener("click", closeRail);
+
+document.getElementById("aboutBtn").addEventListener("click", ()=> document.getElementById("aboutModal").classList.add("open"));
+document.getElementById("aboutClose").addEventListener("click", ()=> document.getElementById("aboutModal").classList.remove("open"));
+document.getElementById("aboutModal").addEventListener("click", e=>{ if(e.target.id==="aboutModal") document.getElementById("aboutModal").classList.remove("open"); });
+
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeDrawer(); document.getElementById("aboutModal").classList.remove("open"); }});
+
+/* theme toggle */
+const root = document.documentElement;
+document.getElementById("themeToggle").addEventListener("click", ()=>{
+  const cur = root.getAttribute("data-theme");
+  const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = cur ? cur==="dark" : sysDark;
+  root.setAttribute("data-theme", isDark ? "light" : "dark");
+});
+
+/* init */
+renderDashboard();
+})();
+</script>
